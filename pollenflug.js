@@ -12,7 +12,6 @@ const adapterName = require('./package.json').name.split('.').pop();
 let systemLanguage;
 let adapter;
 
-
 function startAdapter(options) {
     options = options || {};
     options.name = adapterName;
@@ -21,11 +20,11 @@ function startAdapter(options) {
     // *****************************************************************************************************
     // is called when adapter shuts down - callback has to be called under any circumstances!
     // *****************************************************************************************************
-    adapter.on('unload', async (callback) => {
+    adapter.on('unload', async callback => {
         try {
             adapter.log.info('Closing Adapter');
             callback();
-        } catch (e) {
+        } catch {
             // adapter.log.error('Error');
             callback();
         }
@@ -43,9 +42,11 @@ function startAdapter(options) {
     // start here!
     // *****************************************************************************************************
     adapter.on('ready', async () => {
-        adapter.log.info('Starting Adapter ' + adapter.namespace + ' in version ' + adapter.version);
+        adapter.log.info(`Starting Adapter ${adapter.namespace} in version ${adapter.version}`);
         const obj = await adapter.getForeignObjectAsync('system.config');
-        if (obj && obj.common && obj.common.language) systemLanguage = (obj.common.language).toUpperCase();
+        if (obj && obj.common && obj.common.language) {
+            systemLanguage = obj.common.language.toUpperCase();
+        }
         await main();
     });
     return adapter;
@@ -73,46 +74,45 @@ function getImage(weekday, plant) {
         const weekdays = {
             today: 1,
             tomorrow: 2,
-            dayaftertomorrow: 3
+            dayaftertomorrow: 3,
         };
 
         const urlweekday = weekdays[weekday.toLowerCase()];
         const urlplant = plants[plant.toLowerCase()];
-        return url + 'pollen_' + urlweekday + '_' + urlplant + '.png';
-    } else {
-        return '';
+        return `${url}pollen_${urlweekday}_${urlplant}.png`;
     }
+    return '';
 }
 
 function getRiskIndexText(index, plant) {
     let text;
     const indextext_de = {
-        '0': 'keine Belastung',
+        0: 'keine Belastung',
         '0-1': 'keine bis geringe Belastung',
-        '1': 'geringe Belastung',
+        1: 'geringe Belastung',
         '1-2': 'geringe bis mittlere Belastung',
-        '2': 'mittlere Belastung',
+        2: 'mittlere Belastung',
         '2-3': 'mittlere bis hohe Belastung',
-        '3': 'hohe Belastung'
+        3: 'hohe Belastung',
     };
     const indextext_en = {
-        '0': 'not any pollen concentration',
+        0: 'not any pollen concentration',
         '0-1': 'not any to low pollen concentration',
-        '1': 'low pollen concentration',
+        1: 'low pollen concentration',
         '1-2': 'low to medium pollen concentration',
-        '2': 'medium pollen concentration',
+        2: 'medium pollen concentration',
         '2-3': 'medium to high pollen concentration',
-        '3': 'high pollen concentration'
+        3: 'high pollen concentration',
     };
     if (systemLanguage === 'DE') {
         text = indextext_de[index] || 'keine Daten vorhanden';
         if (plant) {
-            text = text + ' für ' + plant;
+            text = `${text} für ${plant}`;
         }
     } else {
         text = indextext_en[index] || 'no data available';
         if (plant) {
-            text = text + ' for ' + plant;
+            text = `${text} for ${plant}`;
         }
     }
     return text;
@@ -155,14 +155,18 @@ async function deleteOldState(deviceid) {
             const states = await adapter.getStatesOfAsync(deviceid, deviceid);
             for (const j in states) {
                 const stateid = states[j]._id.split('.').pop();
-                if (stateid.endsWith('_dayaftertomorrow') || stateid.endsWith('_dayafter_to') || stateid.startsWith('json_text_')) {
-                    const id = states[j]._id.replace(adapter.config.namespace + '.', '');
+                if (
+                    stateid.endsWith('_dayaftertomorrow') ||
+                    stateid.endsWith('_dayafter_to') ||
+                    stateid.startsWith('json_text_')
+                ) {
+                    const id = states[j]._id.replace(`${adapter.config.namespace}.`, '');
                     await adapter.delObjectAsync(id);
                 }
             }
         }
     } catch (error) {
-        adapter.log.error('Error deleting old States: ' + deviceid + ' / ' + error);
+        adapter.log.error(`Error deleting old States: ${deviceid} / ${error}`);
     }
 }
 
@@ -175,7 +179,7 @@ async function deleteDeviceRecursiveAsync(deviceid) {
                 const states = await adapter.getStatesOfAsync(deviceid, channelid);
                 for (const j in states) {
                     const stateid = states[j]._id.split('.').pop();
-                    const id = deviceid + '.' + channelid + '.' + stateid;
+                    const id = `${deviceid}.${channelid}.${stateid}`;
                     await adapter.delObjectAsync(id);
                 }
                 await adapter.deleteChannelAsync(deviceid, channelid);
@@ -183,13 +187,13 @@ async function deleteDeviceRecursiveAsync(deviceid) {
             const states = await adapter.getStatesOfAsync(deviceid, deviceid);
             for (const j in states) {
                 const stateid = states[j]._id.split('.').pop();
-                const id = deviceid + '.' + stateid;
+                const id = `${deviceid}.${stateid}`;
                 await adapter.delObjectAsync(id);
             }
             await adapter.deleteDeviceAsync(deviceid);
         }
     } catch (error) {
-        adapter.log.error('Error deleting Device: ' + deviceid + ' / ' + error);
+        adapter.log.error(`Error deleting Device: ${deviceid} / ${error}`);
     }
 }
 
@@ -226,7 +230,7 @@ async function deleteObjects(result) {
                 for (const i in content) {
                     const entry = content[i];
                     const partregion_id = entry.partregion_id != -1 ? entry.partregion_id : entry.region_id;
-                    const deviceid = 'region#' + partregion_id;
+                    const deviceid = `region#${partregion_id}`;
                     if (deviceid === id || id === 'info' || id === 'images') {
                         found = true;
                         break;
@@ -240,7 +244,7 @@ async function deleteObjects(result) {
             await Promise.all(promise);
         }
     } catch (error) {
-        adapter.log.error('Error deleting Objects ' + error);
+        adapter.log.error(`Error deleting Objects ${error}`);
     }
 }
 
@@ -250,31 +254,35 @@ async function createInfoObjects() {
         await adapter.setObjectNotExistsAsync('info', {
             type: 'device',
             common: {
-                name: 'Information'
-            }
+                name: 'Information',
+            },
         });
-        promise.push(await adapter.setObjectNotExistsAsync('info.today', {
-            type: 'state',
-            common: {
-                name: 'Today',
-                type: 'string',
-                role: 'date',
-                read: true,
-                write: false
-            },
-            native: {}
-        }));
-        promise.push(await adapter.setObjectNotExistsAsync('info.tomorrow', {
-            type: 'state',
-            common: {
-                name: 'Tomorow',
-                type: 'string',
-                role: 'date',
-                read: true,
-                write: false
-            },
-            native: {}
-        }));
+        promise.push(
+            await adapter.setObjectNotExistsAsync('info.today', {
+                type: 'state',
+                common: {
+                    name: 'Today',
+                    type: 'string',
+                    role: 'date',
+                    read: true,
+                    write: false,
+                },
+                native: {},
+            }),
+        );
+        promise.push(
+            await adapter.setObjectNotExistsAsync('info.tomorrow', {
+                type: 'state',
+                common: {
+                    name: 'Tomorow',
+                    type: 'string',
+                    role: 'date',
+                    read: true,
+                    write: false,
+                },
+                native: {},
+            }),
+        );
         /*
     promise.push(await adapter.setObjectNotExistsAsync('info.dayaftertomorrow', {
       type: 'state',
@@ -290,56 +298,59 @@ async function createInfoObjects() {
     */
         await Promise.all(promise);
     } catch (error) {
-        adapter.log.error('Error creating Info Objects ' + error);
+        adapter.log.error(`Error creating Info Objects ${error}`);
     }
 }
-
 
 async function createImageObjects(result) {
     try {
         if (result) {
             const content = getPollenflugForRegion(result, adapter.config.region) || [];
             const promise = [];
-            const deviceid = adapter.namespace + '.images';
+            const deviceid = `${adapter.namespace}.images`;
             await adapter.setObjectNotExistsAsync(deviceid, {
                 type: 'device',
                 common: {
-                    name: 'Images'
-                }
+                    name: 'Images',
+                },
             });
             for (const i in content) {
                 const entry = content[i];
                 for (const j in entry.Pollen) {
                     //const pollen = entry.Pollen[j];
-                    const channelid = deviceid + '.' + j;
+                    const channelid = `${deviceid}.${j}`;
                     await adapter.setObjectNotExistsAsync(channelid, {
                         type: 'channel',
                         common: {
-                            name: 'Images for ' + j
-                        }
+                            name: `Images for ${j}`,
+                        },
                     });
-                    promise.push(await adapter.setObjectNotExistsAsync(channelid + '.image_today', {
-                        type: 'state',
-                        common: {
-                            name: 'Today',
-                            type: 'string',
-                            role: 'weather.chart.url',
-                            read: true,
-                            write: false
-                        },
-                        native: {}
-                    }));
-                    promise.push(await adapter.setObjectNotExistsAsync(channelid + '.image_tomorrow', {
-                        type: 'state',
-                        common: {
-                            name: 'Tomorow',
-                            type: 'string',
-                            role: 'weather.chart.url',
-                            read: true,
-                            write: false
-                        },
-                        native: {}
-                    }));
+                    promise.push(
+                        await adapter.setObjectNotExistsAsync(`${channelid}.image_today`, {
+                            type: 'state',
+                            common: {
+                                name: 'Today',
+                                type: 'string',
+                                role: 'weather.chart.url',
+                                read: true,
+                                write: false,
+                            },
+                            native: {},
+                        }),
+                    );
+                    promise.push(
+                        await adapter.setObjectNotExistsAsync(`${channelid}.image_tomorrow`, {
+                            type: 'state',
+                            common: {
+                                name: 'Tomorow',
+                                type: 'string',
+                                role: 'weather.chart.url',
+                                read: true,
+                                write: false,
+                            },
+                            native: {},
+                        }),
+                    );
                     /*
           promise.push(await adapter.setObjectNotExistsAsync(channelid + '.image_dayaftertomorrow', {
             type: 'state',
@@ -359,10 +370,9 @@ async function createImageObjects(result) {
             await Promise.all(promise);
         }
     } catch (error) {
-        adapter.log.error('Error creating Objects ' + error);
+        adapter.log.error(`Error creating Objects ${error}`);
     }
 }
-
 
 async function createObjects(result) {
     try {
@@ -372,37 +382,40 @@ async function createObjects(result) {
             for (const i in content) {
                 const entry = content[i];
                 const partregion_id = entry.partregion_id != -1 ? entry.partregion_id : entry.region_id;
-                const partregion_name = entry.partregion_id != -1 ? entry.region_name + ' - ' + entry.partregion_name : entry.region_name;
-                const deviceid = adapter.namespace + '.region#' + partregion_id;
+                const partregion_name =
+                    entry.partregion_id != -1 ? `${entry.region_name} - ${entry.partregion_name}` : entry.region_name;
+                const deviceid = `${adapter.namespace}.region#${partregion_id}`;
                 await adapter.setObjectNotExistsAsync(deviceid, {
                     type: 'device',
                     common: {
-                        name: partregion_name
-                    }
+                        name: partregion_name,
+                    },
                 });
-                const channelid = deviceid + '.summary';
+                const channelid = `${deviceid}.summary`;
                 await adapter.setObjectNotExistsAsync(channelid, {
                     type: 'channel',
                     common: {
-                        name: 'summary'
-                    }
+                        name: 'summary',
+                    },
                 });
                 // let days = ['today', 'tomorrow', 'dayafter_to'];
                 const days = ['today', 'tomorrow'];
                 for (const m in days) {
                     const day = days[m];
-                    let stateid = deviceid + '.summary.json_index_' + day;
-                    promise.push(await adapter.setObjectNotExistsAsync(stateid, {
-                        type: 'state',
-                        common: {
-                            name: 'Summary ' + day + ' (index)',
-                            type: 'string',
-                            role: 'state',
-                            read: true,
-                            write: false
-                        },
-                        native: {}
-                    }));
+                    let stateid = `${deviceid}.summary.json_index_${day}`;
+                    promise.push(
+                        await adapter.setObjectNotExistsAsync(stateid, {
+                            type: 'state',
+                            common: {
+                                name: `Summary ${day} (index)`,
+                                type: 'string',
+                                role: 'state',
+                                read: true,
+                                write: false,
+                            },
+                            native: {},
+                        }),
+                    );
                     /*
           stateid = deviceid + '.summary.json_text_' + day;
           promise.push(await adapter.setObjectNotExistsAsync(stateid, {
@@ -417,86 +430,95 @@ async function createObjects(result) {
             native: {}
           }));
           */
-                    stateid = deviceid + '.summary.json_riskindex_' + day;
-                    promise.push(await adapter.setObjectNotExistsAsync(stateid, {
-                        type: 'state',
-                        common: {
-                            name: 'Summary ' + day + ' (riskindex)',
-                            type: 'string',
-                            role: 'state',
-                            read: true,
-                            write: false
-                        },
-                        native: {}
-                    }));
-                    const channelid = deviceid + '.riskindex_' + days[m];
-                    await adapter.setObjectNotExistsAsync(channelid, {
-                        type: 'channel',
-                        common: {
-                            name: 'riskindex'
-                        }
-                    });
-                    for (let l = 0; l <= 6; l++) {
-                        const stateid = channelid + '.riskindex_' + l;
-                        promise.push(await adapter.setObjectNotExistsAsync(stateid, {
+                    stateid = `${deviceid}.summary.json_riskindex_${day}`;
+                    promise.push(
+                        await adapter.setObjectNotExistsAsync(stateid, {
                             type: 'state',
                             common: {
-                                name: 'Riskindex ' + l,
+                                name: `Summary ${day} (riskindex)`,
                                 type: 'string',
                                 role: 'state',
                                 read: true,
-                                write: false
+                                write: false,
                             },
-                            native: {}
-                        }));
+                            native: {},
+                        }),
+                    );
+                    const channelid = `${deviceid}.riskindex_${days[m]}`;
+                    await adapter.setObjectNotExistsAsync(channelid, {
+                        type: 'channel',
+                        common: {
+                            name: 'riskindex',
+                        },
+                    });
+                    for (let l = 0; l <= 6; l++) {
+                        const stateid = `${channelid}.riskindex_${l}`;
+                        promise.push(
+                            await adapter.setObjectNotExistsAsync(stateid, {
+                                type: 'state',
+                                common: {
+                                    name: `Riskindex ${l}`,
+                                    type: 'string',
+                                    role: 'state',
+                                    read: true,
+                                    write: false,
+                                },
+                                native: {},
+                            }),
+                        );
                     }
                 }
                 for (const j in entry.Pollen) {
                     const pollen = entry.Pollen[j];
-                    const channelid = deviceid + '.' + j;
+                    const channelid = `${deviceid}.${j}`;
                     await adapter.setObjectNotExistsAsync(channelid, {
                         type: 'channel',
                         common: {
-                            name: j
-                        }
+                            name: j,
+                        },
                     });
                     for (const k in pollen) {
-                        if (k === 'dayafter_to') continue;
+                        if (k === 'dayafter_to') {
+                            continue;
+                        }
                         //const riskindex = pollen[k];
-                        let stateid = channelid + '.index_' + k;
-                        promise.push(await adapter.setObjectNotExistsAsync(stateid, {
-                            type: 'state',
-                            common: {
-                                name: k,
-                                type: 'number',
-                                role: 'state',
-                                read: true,
-                                write: false
-                            },
-                            native: {}
-                        }));
-                        stateid = channelid + '.text_' + k;
-                        promise.push(await adapter.setObjectNotExistsAsync(stateid, {
-                            type: 'state',
-                            common: {
-                                name: k,
-                                type: 'string',
-                                role: 'state',
-                                read: true,
-                                write: false
-                            },
-                            native: {}
-                        }));
+                        let stateid = `${channelid}.index_${k}`;
+                        promise.push(
+                            await adapter.setObjectNotExistsAsync(stateid, {
+                                type: 'state',
+                                common: {
+                                    name: k,
+                                    type: 'number',
+                                    role: 'state',
+                                    read: true,
+                                    write: false,
+                                },
+                                native: {},
+                            }),
+                        );
+                        stateid = `${channelid}.text_${k}`;
+                        promise.push(
+                            await adapter.setObjectNotExistsAsync(stateid, {
+                                type: 'state',
+                                common: {
+                                    name: k,
+                                    type: 'string',
+                                    role: 'state',
+                                    read: true,
+                                    write: false,
+                                },
+                                native: {},
+                            }),
+                        );
                     }
                 }
             }
             await Promise.all(promise);
         }
     } catch (error) {
-        adapter.log.error('Error creating Objects ' + error);
+        adapter.log.error(`Error creating Objects ${error}`);
     }
 }
-
 
 async function setStates(result) {
     try {
@@ -507,20 +529,26 @@ async function setStates(result) {
             for (const i in content) {
                 const entry = content[i];
                 const partregion_id = entry.partregion_id != -1 ? entry.partregion_id : entry.region_id;
-                const deviceid = adapter.namespace + '.region#' + partregion_id;
+                const deviceid = `${adapter.namespace}.region#${partregion_id}`;
                 const json_index = {};
                 // let json_text = {};
                 //const json_riskindex = {};
                 const index = {};
                 for (const j in entry.Pollen) {
-                    const channelid = deviceid + '.' + j;
+                    const channelid = `${deviceid}.${j}`;
                     const pollen = entry.Pollen[j];
                     for (const k in pollen) {
-                        if (k === 'dayafter_to') continue;
+                        if (k === 'dayafter_to') {
+                            continue;
+                        }
                         const riskindex = pollen[k];
-                        if (!json_index[k]) { json_index[k] = []; }
+                        if (!json_index[k]) {
+                            json_index[k] = [];
+                        }
                         // if (!json_text[k]) { json_text[k] = []; }
-                        if (!index[k]) { index[k] = {}; }
+                        if (!index[k]) {
+                            index[k] = {};
+                        }
                         if (!index[k][getRiskNumber(riskindex)]) {
                             index[k][getRiskNumber(riskindex)] = [j];
                         } else {
@@ -528,9 +556,9 @@ async function setStates(result) {
                         }
                         if (getRiskNumber(riskindex) >= 0) {
                             json_index[k].push({
-                                'Pollen': j,
-                                'Riskindex': getRiskNumber(riskindex),
-                                'Riskindextext': getRiskIndexText(riskindex)
+                                Pollen: j,
+                                Riskindex: getRiskNumber(riskindex),
+                                Riskindextext: getRiskIndexText(riskindex),
                             });
                             /*
               json_text[k].push({
@@ -542,15 +570,29 @@ async function setStates(result) {
                             // json_index[k][j] = getRiskNumber(riskindex);
                             //json_text[k][j] = getRiskIndexText(riskindex, j);
                         }
-                        let stateid = channelid + '.index_' + k;
-                        promise.push(await adapter.setStateAsync(stateid, { val: getRiskNumber(riskindex), ack: true }));
-                        stateid = channelid + '.text_' + k;
-                        promise.push(await adapter.setStateAsync(stateid, { val: getRiskIndexText(riskindex, j), ack: true }));
+                        let stateid = `${channelid}.index_${k}`;
+                        promise.push(
+                            await adapter.setStateAsync(stateid, { val: getRiskNumber(riskindex), ack: true }),
+                        );
+                        stateid = `${channelid}.text_${k}`;
+                        promise.push(
+                            await adapter.setStateAsync(stateid, { val: getRiskIndexText(riskindex, j), ack: true }),
+                        );
                     }
                     if (image === false) {
-                        const imageid = adapter.namespace + '.images.' + j;
-                        promise.push(await adapter.setStateAsync(imageid + '.image_today', { val: getImage('today', j), ack: true }));
-                        promise.push(await adapter.setStateAsync(imageid + '.image_tomorrow', { val: getImage('tomorrow', j), ack: true }));
+                        const imageid = `${adapter.namespace}.images.${j}`;
+                        promise.push(
+                            await adapter.setStateAsync(`${imageid}.image_today`, {
+                                val: getImage('today', j),
+                                ack: true,
+                            }),
+                        );
+                        promise.push(
+                            await adapter.setStateAsync(`${imageid}.image_tomorrow`, {
+                                val: getImage('tomorrow', j),
+                                ack: true,
+                            }),
+                        );
                         // promise.push(await adapter.setStateAsync(imageid + '.image_dayaftertomorrow', { val: getImage('dayaftertomorrow', j), ack: true }));
                     }
                 }
@@ -560,8 +602,10 @@ async function setStates(result) {
                 const days = ['today', 'tomorrow'];
                 for (const m in days) {
                     const day = days[m];
-                    let stateid = deviceid + '.summary.json_index_' + day;
-                    promise.push(await adapter.setStateAsync(stateid, { val: JSON.stringify(json_index[day] || {}), ack: true }));
+                    let stateid = `${deviceid}.summary.json_index_${day}`;
+                    promise.push(
+                        await adapter.setStateAsync(stateid, { val: JSON.stringify(json_index[day] || {}), ack: true }),
+                    );
                     // stateid = deviceid + '.summary.json_text_' + day;
                     // promise.push(await adapter.setStateAsync(stateid, { val: JSON.stringify(json_text[day] || {}), ack: true }));
 
@@ -569,16 +613,19 @@ async function setStates(result) {
                     riskindex[day] = [];
                     for (let n = 0; n <= 6; n++) {
                         riskindex[day].push({
-                            'Riskindex': n,
-                            'Riskindextext': getRiskIndexText(n),
-                            'Pollen': index[day][n] ? (index[day][n]).toString().replace(/,/g, ', ') : ''
+                            Riskindex: n,
+                            Riskindextext: getRiskIndexText(n),
+                            Pollen: index[day][n] ? index[day][n].toString().replace(/,/g, ', ') : '',
                         });
                     }
-                    stateid = deviceid + '.summary.json_riskindex_' + day;
-                    promise.push(await adapter.setStateAsync(stateid, { val: JSON.stringify(riskindex[day] || {}), ack: true }));
+                    stateid = `${deviceid}.summary.json_riskindex_${day}`;
+                    promise.push(
+                        await adapter.setStateAsync(stateid, { val: JSON.stringify(riskindex[day] || {}), ack: true }),
+                    );
                     for (let l = 0; l <= 6; l++) {
-                        const value = index && index[day] && index[day][l] ? index[day][l].toString().replace(/,/g, ', ') : '';
-                        const stateid = deviceid + '.riskindex_' + day + '.riskindex_' + l;
+                        const value =
+                            index && index[day] && index[day][l] ? index[day][l].toString().replace(/,/g, ', ') : '';
+                        const stateid = `${deviceid}.riskindex_${day}.riskindex_${l}`;
                         promise.push(await adapter.setStateAsync(stateid, { val: value, ack: true }));
                     }
                 }
@@ -593,10 +640,9 @@ async function setStates(result) {
             await Promise.all(promise);
         }
     } catch (error) {
-        adapter.log.error('Error setting States ' + error);
+        adapter.log.error(`Error setting States ${error}`);
     }
 }
-
 
 function getPollenflugForRegion(data, region) {
     const dataregion = [];
@@ -618,7 +664,7 @@ async function pollenflugRequest() {
         adapter.log.info('Requesting DWD pollen information now.');
         result = await request(url, { method: 'GET', json: true, rejectUnauthorized: false, timeout: 5000 });
     } catch (error) {
-        adapter.log.error('Error requesting URL ' + url + ' (' + error + ')');
+        adapter.log.error(`Error requesting URL ${url} (${error})`);
     }
     return result;
 }
@@ -632,12 +678,12 @@ async function polling(result) {
         await setStates(result);
         const now = new Date();
         const next_update = getDate(result.next_update);
-        polltime = (next_update.getTime() - now.getTime()) + (1 * 60 * 1000); // + Offset of 1 Minute
+        polltime = next_update.getTime() - now.getTime() + 1 * 60 * 1000; // + Offset of 1 Minute
         if (polltime < 0 || polltime >= 2147483647) {
             polltime = 5 * 60 * 1000; // 10 minutes
-            adapter.log.info('Next DWD pollen request starts in ' + (polltime / (60 * 1000)) + ' minutes.');
+            adapter.log.info(`Next DWD pollen request starts in ${polltime / (60 * 1000)} minutes.`);
         } else {
-            adapter.log.info('Next DWD pollen request starts on ' + next_update.toString());
+            adapter.log.info(`Next DWD pollen request starts on ${next_update.toString()}`);
         }
     }
     setTimeout(async () => {
@@ -658,9 +704,12 @@ async function main() {
         await polling(result); // periodical polling of states (once the day)
     } else {
         adapter.log.error('Error reading pollen risk index.');
-        setTimeout(async () => {
-            await main();
-        }, 1 * 60 * 1000); // try to get data in 1 Minute
+        setTimeout(
+            async () => {
+                await main();
+            },
+            1 * 60 * 1000,
+        ); // try to get data in 1 Minute
     }
 }
 
