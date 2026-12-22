@@ -182,7 +182,7 @@ async function deleteDeviceRecursiveAsync(deviceid) {
                     const id = `${deviceid}.${channelid}.${stateid}`;
                     await adapter.delObjectAsync(id);
                 }
-                await adapter.deleteChannelAsync(deviceid, channelid);
+                await adapter.delObjectAsync(`${deviceid}.${channelid}`);
             }
             const states = await adapter.getStatesOfAsync(deviceid, deviceid);
             for (const j in states) {
@@ -190,7 +190,7 @@ async function deleteDeviceRecursiveAsync(deviceid) {
                 const id = `${deviceid}.${stateid}`;
                 await adapter.delObjectAsync(id);
             }
-            await adapter.deleteDeviceAsync(deviceid);
+            await adapter.delObjectAsync(deviceid);
         }
     } catch (error) {
         adapter.log.error(`Error deleting Device: ${deviceid} / ${error}`);
