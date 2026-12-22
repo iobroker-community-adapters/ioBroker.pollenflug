@@ -11,6 +11,8 @@ const adapterName = require('./package.json').name.split('.').pop();
 
 let systemLanguage;
 let adapter;
+let pollTimer;
+let retryTimer;
 
 function startAdapter(options) {
     options = options || {};
@@ -23,6 +25,8 @@ function startAdapter(options) {
     adapter.on('unload', async callback => {
         try {
             adapter.log.info('Closing Adapter');
+            adapter.clearTimeout(pollTimer);
+            adapter.clearTimeout(retryTimer);
             callback();
         } catch {
             // adapter.log.error('Error');
@@ -686,7 +690,8 @@ async function polling(result) {
             adapter.log.info(`Next DWD pollen request starts on ${next_update.toString()}`);
         }
     }
-    setTimeout(async () => {
+    adapter.clearTimeout(pollTimer);
+    pollTimer = adapter.setTimeout(async () => {
         await polling();
     }, polltime);
 }
@@ -704,7 +709,8 @@ async function main() {
         await polling(result); // periodical polling of states (once the day)
     } else {
         adapter.log.error('Error reading pollen risk index.');
-        setTimeout(
+        adapter.clearTimeout(retryTimer);
+        retryTimer = adapter.setTimeout(
             async () => {
                 await main();
             },
