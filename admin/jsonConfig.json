@@ -1,0 +1,53 @@
+{
+  "i18n": true,
+  "type": "panel",
+  "items": {
+    "_logo": {
+      "type": "staticImage",
+      "src": "pollenflug.png",
+      "xs": 12,
+      "sm": 6,
+      "md": 4,
+      "lg": 4,
+      "xl": 4
+    },
+    "region": {
+      "type": "select",
+      "label": "Region",
+      "newLine": true,
+      "default": "*",
+      "xs": 12,
+      "sm": 12,
+      "md": 6,
+      "lg": 4,
+      "xl": 4,
+      "options": [
+        { "value": "*", "label": "All federal states" },
+        { "value": "10", "label": "Schleswig-Holstein and Hamburg" },
+        { "value": "20", "label": "Mecklenburg-Vorpommern" },
+        { "value": "30", "label": "Lower Saxony and Bremen" },
+        { "value": "40", "label": "North Rhine-Westphalia" },
+        { "value": "50", "label": "Brandenburg and Berlin" },
+        { "value": "60", "label": "Saxony-Anhalt" },
+        { "value": "70", "label": "Thuringia" },
+        { "value": "80", "label": "Saxony" },
+        { "value": "90", "label": "Hesse" },
+        { "value": "100", "label": "Rhineland-Palatinate and Saarland" },
+        { "value": "110", "label": "Baden-Württemberg" },
+        { "value": "120", "label": "Bavaria" }
+      ]
+    },
+    "pollInterval": {
+      "type": "text",
+      "hidden": true
+    },
+    "url": {
+      "type": "text",
+      "hidden": true
+    },
+    "sentry_enable": {
+      "type": "checkbox",
+      "hidden": true
+    }
+  }
+}
