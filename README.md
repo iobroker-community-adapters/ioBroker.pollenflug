@@ -116,14 +116,9 @@ This adapter would not have been possible without the great work of schmupu (htt
 -->
 
 ### **WORK IN PROGRESS**
-- (crunchip77) Replaced deprecated request with native fetch
 - (crunchip77) Admin UI migrated to jsonConfig
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
-- (iobroker-bot) Adapter requires node.js >= 20 now.
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
+- (crunchip77) Replaced deprecated request with native fetch
+- (copilot) Adapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 
 ### 2.0.0 (2024-07-24)
 * (mcm1957) This adapter hase been moved to iobroker-community-adapters organization

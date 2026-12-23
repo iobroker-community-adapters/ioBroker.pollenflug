@@ -3,6 +3,19 @@
     "name": "pollenflug",
     "version": "2.0.0",
     "news": {
+      "NEXT": {
+        "en": "Admin UI migrated to jsonConfig\nReplaced deprecated request with native fetch\nAdapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now",
+        "de": "Admin-Oberfläche auf jsonConfig umgestellt\nVeraltetes request durch natives fetch ersetzt\nAdapter benötigt jetzt Node.js >= 22.19.0, js-controller >= 6.0.11 und admin >= 7.7.22",
+        "ru": "Интерфейс администратора переведён на jsonConfig\nУстаревший пакет request заменён на встроенный fetch\nАдаптеру теперь требуются Node.js >= 22.19.0, js-controller >= 6.0.11 и admin >= 7.7.22",
+        "pt": "Interface de administração migrada para jsonConfig\nO pacote request obsoleto foi substituído pelo fetch nativo\nO adaptador requer agora Node.js >= 22.19.0, js-controller >= 6.0.11 e admin >= 7.7.22",
+        "nl": "Beheerinterface gemigreerd naar jsonConfig\nVerouderd request vervangen door native fetch\nAdapter vereist nu Node.js >= 22.19.0, js-controller >= 6.0.11 en admin >= 7.7.22",
+        "fr": "Interface d'administration migrée vers jsonConfig\nLe paquet request obsolète a été remplacé par fetch natif\nL'adaptateur nécessite désormais Node.js >= 22.19.0, js-controller >= 6.0.11 et admin >= 7.7.22",
+        "it": "Interfaccia di amministrazione migrata a jsonConfig\nIl pacchetto request deprecato è stato sostituito da fetch nativo\nL'adapter richiede ora Node.js >= 22.19.0, js-controller >= 6.0.11 e admin >= 7.7.22",
+        "es": "Interfaz de administración migrada a jsonConfig\nEl paquete request obsoleto se sustituyó por fetch nativo\nEl adaptador requiere ahora Node.js >= 22.19.0, js-controller >= 6.0.11 y admin >= 7.7.22",
+        "pl": "Interfejs administratora przeniesiony na jsonConfig\nPrzestarzały pakiet request zastąpiono natywnym fetch\nAdapter wymaga teraz Node.js >= 22.19.0, js-controller >= 6.0.11 i admin >= 7.7.22",
+        "uk": "Інтерфейс адміністратора переведено на jsonConfig\nЗастарілий пакет request замінено на вбудований fetch\nАдаптеру тепер потрібні Node.js >= 22.19.0, js-controller >= 6.0.11 і admin >= 7.7.22",
+        "zh-cn": "管理界面已迁移到 jsonConfig\n已用原生 fetch 替换弃用的 request\n适配器现在需要 Node.js >= 22.19.0、js-controller >= 6.0.11 和 admin >= 7.7.22"
+      },
       "2.0.0": {
         "en": "This adapter hase been moved to iobroker-community-adapters organization\nAdapter requires node.js >= 18 and js-controller >= 5 now.\nDependencies have been updated",
         "de": "Dieser Adapter wurde in iobroker-community-Adapter Organisation verschoben\nAdapter benötigt node.js >= 18 und js-controller >= 5 jetzt.\nAbhängigkeiten wurden aktualisiert",
