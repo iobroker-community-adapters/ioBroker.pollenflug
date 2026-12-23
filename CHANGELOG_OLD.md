@@ -24,5 +24,3 @@
 
 ## 0.1.6 (20.02.2019)
 * (Stübi) First Version of pollen index adapter
-
-[Older changelogs can be found there](CHANGELOG_OLD.md)
