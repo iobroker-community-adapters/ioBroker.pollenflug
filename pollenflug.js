@@ -6,7 +6,6 @@
 'use strict';
 
 const utils = require('@iobroker/adapter-core');
-const request = require('request-promise-native');
 const adapterName = require('./package.json').name.split('.').pop();
 
 let systemLanguage;
@@ -666,7 +665,11 @@ async function pollenflugRequest() {
     const url = adapter.config.url || 'https://opendata.dwd.de/climate_environment/health/alerts/s31fg.json';
     try {
         adapter.log.info('Requesting DWD pollen information now.');
-        result = await request(url, { method: 'GET', json: true, rejectUnauthorized: false, timeout: 5000 });
+        const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        result = await response.json();
     } catch (error) {
         adapter.log.error(`Error requesting URL ${url} (${error})`);
     }
