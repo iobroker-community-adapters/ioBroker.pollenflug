@@ -1,5 +1,16 @@
 {
-    "Allow to transfer errors if the adapter crash. Private data like usernames, passwords, tokens, ... will be NOT be transferd.": "Sta toe om fouten over te dragen als de adapter crasht. Privégegevens zoals gebruikersnamen, wachtwoorden, tokens, ... worden NIET overgedragen.",
-    "County": "Provincie",
-    "Main settings": "Belangrijkste instellingen"
+  "Region": "Regio",
+  "All federal states": "Alle deelstaten",
+  "Schleswig-Holstein and Hamburg": "Sleeswijk-Holstein en Hamburg",
+  "Mecklenburg-Vorpommern": "Mecklenburg-Voor-Pommeren",
+  "Lower Saxony and Bremen": "Nedersaksen en Bremen",
+  "North Rhine-Westphalia": "Noordrijn-Westfalen",
+  "Brandenburg and Berlin": "Brandenburg en Berlijn",
+  "Saxony-Anhalt": "Saksen-Anhalt",
+  "Thuringia": "Thüringen",
+  "Saxony": "Saksen",
+  "Hesse": "Hessen",
+  "Rhineland-Palatinate and Saarland": "Rijnland-Palts en Saarland",
+  "Baden-Württemberg": "Baden-Württemberg",
+  "Bavaria": "Beieren"
 }

@@ -1,5 +1,16 @@
 {
-    "Allow to transfer errors if the adapter crash. Private data like usernames, passwords, tokens, ... will be NOT be transferd.": "Consentire il trasferimento degli errori in caso di arresto anomalo dell'adattatore. I dati privati come nomi utente, password, token, ... NON saranno trasferiti.",
-    "County": "contea",
-    "Main settings": "Impostazioni principali"
+  "Region": "Regione",
+  "All federal states": "Tutti i Länder",
+  "Schleswig-Holstein and Hamburg": "Schleswig-Holstein e Amburgo",
+  "Mecklenburg-Vorpommern": "Meclemburgo-Pomerania Anteriore",
+  "Lower Saxony and Bremen": "Bassa Sassonia e Brema",
+  "North Rhine-Westphalia": "Renania Settentrionale-Vestfalia",
+  "Brandenburg and Berlin": "Brandeburgo e Berlino",
+  "Saxony-Anhalt": "Sassonia-Anhalt",
+  "Thuringia": "Turingia",
+  "Saxony": "Sassonia",
+  "Hesse": "Assia",
+  "Rhineland-Palatinate and Saarland": "Renania-Palatinato e Saarland",
+  "Baden-Württemberg": "Baden-Württemberg",
+  "Bavaria": "Baviera"
 }

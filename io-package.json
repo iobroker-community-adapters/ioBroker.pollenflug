@@ -122,7 +122,7 @@
     "dataSource": "poll",
     "stopBeforeUpdate": true,
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "dependencies": [
       {

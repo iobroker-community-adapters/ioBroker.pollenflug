@@ -1,5 +1,16 @@
 {
-    "Allow to transfer errors if the adapter crash. Private data like usernames, passwords, tokens, ... will be NOT be transferd.": "Дозволяє передавати помилки в разі збою адаптера. Особисті дані, такі як імена користувачів, паролі, токени, ... НЕ будуть передані.",
-    "County": "графство",
-    "Main settings": "Основні налаштування"
+  "Region": "Регіон",
+  "All federal states": "Усі федеральні землі",
+  "Schleswig-Holstein and Hamburg": "Шлезвіг-Гольштейн і Гамбург",
+  "Mecklenburg-Vorpommern": "Мекленбург-Передня Померанія",
+  "Lower Saxony and Bremen": "Нижня Саксонія і Бремен",
+  "North Rhine-Westphalia": "Північний Рейн-Вестфалія",
+  "Brandenburg and Berlin": "Бранденбург і Берлін",
+  "Saxony-Anhalt": "Саксонія-Ангальт",
+  "Thuringia": "Тюрингія",
+  "Saxony": "Саксонія",
+  "Hesse": "Гессен",
+  "Rhineland-Palatinate and Saarland": "Рейнланд-Пфальц і Саар",
+  "Baden-Württemberg": "Баден-Вюртемберг",
+  "Bavaria": "Баварія"
 }
