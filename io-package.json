@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "pollenflug",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "news": {
-      "NEXT": {
+      "2.1.0": {
         "en": "Admin UI migrated to jsonConfig\nReplaced deprecated request with native fetch\nAdapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now",
         "de": "Admin-Oberfläche auf jsonConfig umgestellt\nVeraltetes request durch natives fetch ersetzt\nAdapter benötigt jetzt Node.js >= 22.19.0, js-controller >= 6.0.11 und admin >= 7.7.22",
         "ru": "Интерфейс администратора переведён на jsonConfig\nУстаревший пакет request заменён на встроенный fetch\nАдаптеру теперь требуются Node.js >= 22.19.0, js-controller >= 6.0.11 и admin >= 7.7.22",
