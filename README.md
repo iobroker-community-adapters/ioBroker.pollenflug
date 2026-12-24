@@ -1,8 +1,7 @@
 ![Logo](admin/pollenflug.png)
 # Pollen risk index
 
-[![Travis CI Build Status](https://travis-ci.org/schmupu/ioBroker.pollenflug.svg?branch=master)](https://travis-ci.org/schmupu/ioBroker.pollenflug)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/schmupu/ioBroker.pollenflug?branch=master&svg=true)](https://ci.appveyor.com/project/schmupu/ioBroker-pollenflug/)
+[![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/actions/workflows/test-and-release.yml)
 ![Number of Installations](http://iobroker.live/badges/pollenflug-installed.svg) ![Number of Installations](http://iobroker.live/badges/pollenflug-stable.svg) [![NPM version](http://img.shields.io/npm/v/iobroker.pollenflug.svg)](https://www.npmjs.com/package/iobroker.pollenflug)
 [![Downloads](https://img.shields.io/npm/dm/iobroker.pollenflug.svg)](https://www.npmjs.com/package/iobroker.pollenflug)
 
@@ -117,6 +116,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 ### **WORK IN PROGRESS**
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
 - (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
+- (crunchip77) Replaced Travis and AppVeyor badges with the GitHub Actions badge
 
 ### 2.1.0 (2026-12-23)
 - (crunchip77) Admin UI migrated to jsonConfig
