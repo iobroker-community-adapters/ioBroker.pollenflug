@@ -135,6 +135,8 @@ This adapter would not have been possible without the great work of schmupu (htt
 ### 1.0.5 (29.04.2019)
 * (Stübi) Add Sentry to adapter
 
+[Older changelogs can be found there](CHANGELOG_OLD.md)
+
 ## License
 The MIT License (MIT)
 
