@@ -116,6 +116,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 -->
 ### **WORK IN PROGRESS**
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
+- (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
 
 ### 2.1.0 (2026-12-23)
 - (crunchip77) Admin UI migrated to jsonConfig
