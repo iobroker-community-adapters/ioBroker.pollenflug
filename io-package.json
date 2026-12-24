@@ -151,8 +151,7 @@
   "native": {
     "pollInterval": "5",
     "region": "*",
-    "url": "https://opendata.dwd.de/climate_environment/health/alerts/s31fg.json",
-    "sentry_enable": true
+    "url": "https://opendata.dwd.de/climate_environment/health/alerts/s31fg.json"
   },
   "objects": [],
   "instanceObjects": []

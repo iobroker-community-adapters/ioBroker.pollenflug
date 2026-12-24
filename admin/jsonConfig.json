@@ -39,15 +39,21 @@
     },
     "pollInterval": {
       "type": "text",
-      "hidden": true
+      "hidden": true,
+      "xs": 12,
+      "sm": 12,
+      "md": 6,
+      "lg": 4,
+      "xl": 4
     },
     "url": {
       "type": "text",
-      "hidden": true
-    },
-    "sentry_enable": {
-      "type": "checkbox",
-      "hidden": true
+      "hidden": true,
+      "xs": 12,
+      "sm": 12,
+      "md": 6,
+      "lg": 4,
+      "xl": 4
     }
   }
 }
