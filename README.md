@@ -114,6 +114,9 @@ This adapter would not have been possible without the great work of schmupu (htt
 	Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (crunchip77) Removed obsolete sentry_enable setting from admin configuration
+
 ### 2.1.0 (2026-12-23)
 - (crunchip77) Admin UI migrated to jsonConfig
 - (crunchip77) Replaced deprecated request with native fetch
