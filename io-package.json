@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "pollenflug",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "news": {
+      "2.1.1": {
+        "en": "Removed obsolete sentry_enable setting from admin configuration\nRemoved unused lib/tools.js leftover from the old translation helper\nReplaced Travis and AppVeyor badges with the GitHub Actions badge\nRemoved unused pollInterval setting; updates follow the DWD next_update time",
+        "de": "Veraltete Einstellung Sentry_Enable aus Admin-Konfiguration entfernt\nUnbenutzte lib/tools.js aus der alten Übersetzungshilfe entfernt\nTravis und AppVeyor wurden durch GitHub Actions ersetzt\nUnbenutztes PollInterval entfernt; Updates folgen DWD next_update",
+        "ru": "Удалена устаревшая настройка sentry_enable из конфигурации администратора\nУдален неиспользуемый файл lib/tools.js, оставшийся от старого помощника по переводу\nЗначки Travis и AppVeyor заменены значком «Действия GitHub»\nУдалена неиспользуемая настройка pollInterval; обновления следуют времени DWD next_update",
+        "pt": "Removido o obsoleto sentry_enable da configuração admin\nRemovido o lib/tools.js não usado do antigo auxiliar de tradução\nSubstituiu os selos Travis e AppVeyor pelo GitHub Actions\nRemovido o PollInterval não usado; as atualizações seguem o DWD next_update",
+        "nl": "Verouderde sentry_enable-instelling verwijderd uit de beheerdersconfiguratie\nOngebruikte lib/tools.js, overgebleven van de oude vertaalhulp, verwijderd\nTravis- en AppVeyor-badges vervangen door de GitHub Actions-badge\nOngebruikte PollInterval-instelling verwijderd; updates volgen de DWD next_update-tijd",
+        "fr": "Paramètre sentry_enable obsolète supprimé de la configuration admin\nLe fichier lib/tools.js non utilisé a été supprimé de l'ancien assistant de traduction\nLes badges Travis et AppVeyor ont été remplacés par le badge GitHub Actions\nRéglage PollInterval supprimé ; les mises à jour suivent l'heure DWD next_update",
+        "it": "Rimossa l'impostazione obsoleta sentry_enable da admin\nRimosso il file lib/tools.js inutilizzato dal vecchio helper\nHa sostituito i badge Travis e AppVeyor con i badge GitHub Actions\nRimossa l'impostazione PollInterval inutilizzata; segue l'ora DWD",
+        "es": "Se quitó la obsoleta configuración sentry_enable de la configuración de administrador\nSe quitó el lib/tools.js sin usar que sobraba del antiguo ayudante de traducción\nSustituyó las insignias de Travis y AppVeyor por la de GitHub Actions\nSe quitó el ajuste PollInterval sin usar; las actualizaciones siguen a la hora DWD next_update",
+        "pl": "Usunięto przestarzałe ustawienie sentry_enable z konfiguracji administratora\nUsunięto nieużywane resztki lib/tools.js ze starego pomocnika tłumaczenia\nZastąpiono odznaki Travisa i AppVeyora plakietką GitHub Actions\nUsunięto nieużywane ustawienie PollInterval; aktualizacje są zgodne z czasem DWD next_update",
+        "uk": "Вилучено застаріле налаштування sentry_enable з конфігурації адміністратора\nВидалено невикористані залишки lib/tools.js зі старого помічника перекладу\nЗамінили значки Тревіса та AppVeyor значком дій GitHub\nВилучено невикористане налаштування PollInterval; оновлення слідують за часом DWD next_update",
+        "zh-cn": "从管理员配置中删除了过时的 sentry_enable 设置\n移除了旧翻译助手中未使用的 lib/tools.js 剩余部分\n用 GitHub Actions 徽章替换了 Travis 和 AppVeyor 徽章\n移除了未使用的 pollInterval 设置；更新将遵循 DWD next_update 时间"
+      },
       "2.1.0": {
         "en": "Admin UI migrated to jsonConfig\nReplaced deprecated request with native fetch\nAdapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now",
         "de": "Admin-Oberfläche auf jsonConfig umgestellt\nVeraltetes request durch natives fetch ersetzt\nAdapter benötigt jetzt Node.js >= 22.19.0, js-controller >= 6.0.11 und admin >= 7.7.22",

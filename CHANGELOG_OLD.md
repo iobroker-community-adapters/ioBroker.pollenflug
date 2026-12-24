@@ -1,4 +1,9 @@
 # Older changes
+## 1.0.4 (19.10.2019)
+* (Stübi) Bugfixing
+
+[Older changelogs can be found there](CHANGELOG_OLD.md)
+
 ## 1.0.3 (12.04.2019)
 * (Stübi) Bugfixing, changing logo size
 

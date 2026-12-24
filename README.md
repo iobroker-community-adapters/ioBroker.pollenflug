@@ -113,7 +113,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 	Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.1.1 (2026-12-24)
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
 - (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
 - (crunchip77) Replaced Travis and AppVeyor badges with the GitHub Actions badge
@@ -134,11 +134,6 @@ This adapter would not have been possible without the great work of schmupu (htt
 
 ### 1.0.5 (29.04.2019)
 * (Stübi) Add Sentry to adapter
-
-### 1.0.4 (19.10.2019)
-* (Stübi) Bugfixing
-
-[Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 The MIT License (MIT)
