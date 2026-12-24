@@ -117,6 +117,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
 - (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
 - (crunchip77) Replaced Travis and AppVeyor badges with the GitHub Actions badge
+- (crunchip77) Removed unused pollInterval setting; updates follow the DWD next_update time
 
 ### 2.1.0 (2026-12-23)
 - (crunchip77) Admin UI migrated to jsonConfig
