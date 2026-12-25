@@ -109,10 +109,10 @@ on({id: "pollenflug.0.info.today"/*Today*/, change: "ne"}, (obj) => {
 This adapter would not have been possible without the great work of schmupu (https://github.com/schmupu), who created V1.x.x of this adapter.
 
 ## Changelog
-<!--
-	Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
+
+### **WORK IN PROGRESS**
+- (crunchip77) Removed unused dependencies node-schedule, xml2js and xmlbuilder
+
 ### 2.1.1 (2026-12-24)
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
 - (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
