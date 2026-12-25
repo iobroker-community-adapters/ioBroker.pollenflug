@@ -635,10 +635,12 @@ async function setStates(result) {
             }
 
             const today = getDate(result.last_update);
-            const tomorrow = datePlusdDays(today, 1);
-            // let dayaftertomorrow = datePlusdDays(today, 2);
-            promise.push(await adapter.setStateAsync('info.today', { val: today.toString(), ack: true }));
-            promise.push(await adapter.setStateAsync('info.tomorrow', { val: tomorrow.toString(), ack: true }));
+            if (today) {
+                const tomorrow = datePlusdDays(today, 1);
+                // let dayaftertomorrow = datePlusdDays(today, 2);
+                promise.push(await adapter.setStateAsync('info.today', { val: today.toString(), ack: true }));
+                promise.push(await adapter.setStateAsync('info.tomorrow', { val: tomorrow.toString(), ack: true }));
+            }
             // promise.push(await adapter.setStateAsync('info.dayaftertomorrow', { val: dayaftertomorrow.toString(), ack: true }));
             await Promise.all(promise);
         }
@@ -685,12 +687,14 @@ async function polling(result) {
         await setStates(result);
         const now = new Date();
         const next_update = getDate(result.next_update);
-        polltime = next_update.getTime() - now.getTime() + 1 * 60 * 1000; // + Offset of 1 Minute
-        if (polltime < 0 || polltime >= 2147483647) {
-            polltime = 5 * 60 * 1000; // 10 minutes
-            adapter.log.info(`Next DWD pollen request starts in ${polltime / (60 * 1000)} minutes.`);
-        } else {
-            adapter.log.info(`Next DWD pollen request starts on ${next_update.toString()}`);
+        if (next_update) {
+            polltime = next_update.getTime() - now.getTime() + 1 * 60 * 1000; // + Offset of 1 Minute
+            if (polltime < 0 || polltime >= 2147483647) {
+                polltime = 5 * 60 * 1000; // 10 minutes
+                adapter.log.info(`Next DWD pollen request starts in ${polltime / (60 * 1000)} minutes.`);
+            } else {
+                adapter.log.info(`Next DWD pollen request starts on ${next_update.toString()}`);
+            }
         }
     }
     adapter.clearTimeout(pollTimer);
@@ -722,10 +726,10 @@ async function main() {
     }
 }
 
-// If started as allInOne mode => return function to create instance
-if (typeof module !== 'undefined' && module.parent) {
+// If started as compact mode => return function to create instance
+if (require.main !== module) {
     module.exports = startAdapter;
 } else {
-    // or start the instance dirbectly
+    // or start the instance directly
     startAdapter();
 }
