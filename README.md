@@ -111,6 +111,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (crunchip77) Added tsconfig for Node.js 22 type checking
 - (crunchip77) Removed unused dependencies node-schedule, xml2js and xmlbuilder
 
 ### 2.1.1 (2026-12-24)
