@@ -29,6 +29,8 @@ Examples:
 * `pollenflug.0.biowetter#K.today_afternoon.asthma_index` contains 0 none or positive, 1 low, 2 moderate, 3 high, -1 unknown
 * `pollenflug.0.biowetter#K.today_afternoon.recommendation_general` contains the recommendation
 
+![Biowetter objects](../iobroker-pollenflug-biowetter.png)
+
 The adapter also provides the web components `iob-pollenflug-overview` and `iob-biowetter-overview` for AURA, vis, vis-2 and other hosts.
 The biowetter overview shows the seven main effects and every recommendation except `keine`.
 Sub-effects stay available as states.
@@ -36,5 +38,9 @@ AURA can fit the widget height to the content (`size.autoHeight` in the manifest
 The region and zone lists are static `select` fields, because vis 1.6.2 renders `selectSendTo` and `autocompleteSendTo` as a text field.
 After start, the adapter narrows the pollen region list to the regions this instance loaded.
 If the adapter loads only one federal state, a missing region or zone shows a hint.
+
+![vis-2 overview widgets](../iobroker-pollenflug-vis2.png)
+
+![AURA overview widgets](../iobroker-pollenflug-aura.png)
 
 Source: Deutscher Wetterdienst

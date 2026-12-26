@@ -66,7 +66,7 @@ Provided German counties:
     * Bayern nördl. der Donau, o. Bayr. Wald, o. Mainfranken (region 123)
     * Mainfranken (region 124)
 
-![ioBroker1](docs/iobroker-pollenflug1.png)
+![ioBroker1](docs/iobroker-pollenflug-config.png)
 
 The original DWD risk index 0, 0-1, 1, 1-2, 2, 2-3 and 3 are changed to 0, 1, 2, 3, 4, 5 and 6. 
 This format can more simply used in ioBroker.  
@@ -122,6 +122,8 @@ Object tree:
 * `pollenflug.0.biowetter#K.today_afternoon.general_sleep_quality` sub-effect text
 * `pollenflug.0.biowetter#K.today_afternoon.recommendation_general` DWD recommendation
 
+![Biowetter objects](docs/iobroker-pollenflug-biowetter.png)
+
 The same adapter provides two web components for AURA, vis, vis-2 and other hosts:
 `iob-pollenflug-overview` and `iob-biowetter-overview`.
 The biowetter overview shows the seven main effects and every recommendation that is not `keine`.
@@ -132,6 +134,11 @@ AURA can fit the widget height to the content (`size.autoHeight` in the manifest
 The region and zone lists are static `select` fields, because vis 1.6.2 renders `selectSendTo` and `autocompleteSendTo` as a text field.
 After start, the adapter narrows the pollen region list to the regions this instance loaded.
 If the adapter loads only one federal state, a missing region or zone shows a hint.
+
+![vis-2 overview widgets](docs/iobroker-pollenflug-vis2.png)
+
+![AURA overview widgets](docs/iobroker-pollenflug-aura.png)
+
 Details: [docs/en/biowetter.md](docs/en/biowetter.md), [docs/de/biowetter.md](docs/de/biowetter.md).
 
 Copyright of used biowetter data: © Deutscher Wetterdienst (Quelle: Deutscher Wetterdienst)
@@ -156,6 +163,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (crunchip77) Added screenshots of the adapter configuration, biowetter objects and overview widgets
 
 ### 2.2.0 (2026-12-26)
 - (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
