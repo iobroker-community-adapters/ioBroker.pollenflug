@@ -37,7 +37,7 @@
     "typescript": "~5.9.3"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "main": "pollenflug.js",
   "files": [
