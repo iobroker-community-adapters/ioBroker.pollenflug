@@ -163,6 +163,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (crunchip77) Added screenshots of the adapter configuration, biowetter objects and overview widgets
 
 ### 2.2.0 (2026-12-26)
